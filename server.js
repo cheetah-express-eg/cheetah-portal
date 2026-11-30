@@ -80,7 +80,7 @@ async function adminPage(msg) {
 <label>الحالة</label><select name="status">${STATUSES.map(s => `<option>${s}</option>`).join('')}</select><button>إضافة</button></form></div><h2>كل الشحنات</h2>${list}`, true);
 }
 
-const server = http.createServer(async (req, res) => {
+const handler = async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x'); const p = url.pathname; const s = await getSession(req);
     if (req.method === 'GET') {
@@ -136,5 +136,6 @@ const server = http.createServer(async (req, res) => {
     }
     send(res, 404, page('غير موجود', '<div class="card">مش موجود.</div>'));
   } catch (e) { console.error(e); send(res, 500, page('خطأ', '<div class="card">حصل خطأ، جرّب تاني.</div>')); }
-});
-server.listen(PORT, () => console.log('Cheetah portal on ' + PORT));
+};
+module.exports = handler;
+if (require.main === module) http.createServer(handler).listen(PORT, () => console.log('Cheetah portal on ' + PORT));
