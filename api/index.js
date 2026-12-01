@@ -1,4 +1,4 @@
-const h = require('../lib/lib/1-app37b.js);
+const h = require('../lib/lib/1-app37b.js');
 const handler = h.handler || h;
 module.exports = (req, res) => {
   const u = new URL(req.url, 'http://x');
