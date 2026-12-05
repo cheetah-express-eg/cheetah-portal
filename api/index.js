@@ -1,4 +1,4 @@
-const h = require('../lib/lib/2-2-wrap.js');
+const h = require('../lib/lib/3-2-wrap.js');
 const handler = h.handler || h;
 module.exports = (req, res) => {
   const u = new URL(req.url, 'http://x');
